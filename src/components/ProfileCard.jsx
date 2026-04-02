@@ -20,7 +20,7 @@ const ProfileCard = ({ close, onSettingsClick }) => {
         localStorage.removeItem('activeSession');
         localStorage.removeItem('registeredUser');
         localStorage.removeItem('isAuthenticated');
-        navigate('/');
+        navigate('/log-in');
     };
 
     return (

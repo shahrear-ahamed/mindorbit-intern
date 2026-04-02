@@ -45,7 +45,7 @@ const DashboardSidebar = ({ isCollapsed, activeView, setActiveView, toggleSideba
 
   const handleLogout = () => {
       localStorage.removeItem('isAuthenticated');
-      navigate('/');
+      navigate('/log-in');
   };
 
   return (

@@ -45,7 +45,7 @@ const LoginPage = () => {
       : Date.now() + 24 * 60 * 60 * 1000;
 
     localStorage.setItem('activeSession', JSON.stringify({ email: user.email, expiresAt }));
-    navigate('/dashboard');
+    navigate('/');
   };
 
   return (
@@ -134,7 +134,7 @@ const LoginPage = () => {
           </form>
 
           <p className="footer-text">
-            Don't have an account? <Link to="/signup" className="login-link">Start for free</Link>
+            Don't have an account? <Link to="/sign-up" className="login-link">Start for free</Link>
           </p>
         </div>
       </div>

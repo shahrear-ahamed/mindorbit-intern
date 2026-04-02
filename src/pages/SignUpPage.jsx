@@ -44,7 +44,7 @@ const SignUpPage = () => {
 
     const expiresAt = Date.now() + 24 * 60 * 60 * 1000;
     localStorage.setItem('activeSession', JSON.stringify({ email: data.email, expiresAt }));
-    navigate('/dashboard');
+    navigate('/');
   };
 
   return (
@@ -149,7 +149,7 @@ const SignUpPage = () => {
           </form>
 
           <p className="footer-text">
-            Already have an account? <Link to="/" className="login-link">Sign In</Link>
+            Already have an account? <Link to="/sign-in" className="login-link">Sign In</Link>
           </p>
         </div>
       </div>
