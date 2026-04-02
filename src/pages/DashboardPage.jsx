@@ -5,7 +5,7 @@ import DashboardHome from '../components/DashboardHome';
 import AIChatView from '../components/AIChatView';
 import RoadmapView from '../components/RoadmapView';
 import InboxView from '../components/InboxView';
-import TodayView from '../components/TodayView'; // <-- NEW: Imported TodayView
+import TodayView from '../components/TodayView';
 import AgenticInput from '../components/AgenticInput';
 import UpgradeModal from '../components/UpgradeModal';
 import SettingsModal from '../components/SettingsModal';
@@ -92,7 +92,7 @@ const DashboardPage = () => {
                         <RoadmapView />
                     ) : activeView === 'Inbox' ? (
                         <InboxView />
-                    ) : activeView === 'Today' ? ( // <-- NEW: Route for Today View
+                    ) : activeView === 'Today' ? (
                         <TodayView />
                     ) : (
                         <div className="view-placeholder" style={{ textAlign: 'center', marginTop: '10vh' }}>

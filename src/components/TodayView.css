@@ -1,8 +1,4 @@
-/* ==========================================================================
-   TODAY VIEW
-   ========================================================================== */
-
-/* Import is handled via DashboardPage.css for shared tokens */
+/* TODAY VIEW */
 
 .today-view-container {
     display: flex;
@@ -11,7 +7,7 @@
     padding-bottom: 6rem;
 }
 
-/* ── View Header ── */
+/*View Header*/
 .today-view-container .view-header {
     display: flex;
     justify-content: space-between;
@@ -30,7 +26,7 @@
     font-size: 0.95rem;
 }
 
-/* ── Metrics Grid (4-col) ── */
+/*Metrics Grid (4-col)*/
 .metrics-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -121,7 +117,7 @@
     color: #10b981;
 }
 
-/* ── Content Split ── */
+/*Content Split*/
 .today-content-split {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -154,7 +150,7 @@
     color: var(--text-main);
 }
 
-/* ── Mock Bar Chart ── */
+/*Mock Bar Chart*/
 .mock-chart-container {
     display: flex;
     align-items: flex-end;
@@ -190,7 +186,7 @@
     white-space: nowrap;
 }
 
-/* ── Daily Agenda ── */
+/*Daily Agenda*/
 .agenda-list {
     display: flex;
     flex-direction: column;

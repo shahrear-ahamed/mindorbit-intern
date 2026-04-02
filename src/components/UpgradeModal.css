@@ -1,10 +1,8 @@
-/* ==========================================================================
-   UPGRADE MODAL OVERLAY
-   ========================================================================== */
+/* UPGRADE MODAL OVERLAY */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4); /* adjusted for light theme better */
+  background: rgba(0, 0, 0, 0.4); 
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;

@@ -71,7 +71,7 @@ const InboxView = () => {
                 </div>
             </div>
 
-            {/* Right Pane: Message Content */}
+            {/* Right Panel: Message Content */}
             <div className="inbox-content-pane">
                 {activeMsg ? (
                     <>

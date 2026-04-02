@@ -9,15 +9,13 @@ import './ProfileCard.css';
 const ProfileCard = ({ close, onSettingsClick }) => {
     const { theme, setTheme } = useOrbitTheme(); 
     const { name, email } = useUser();
-    const navigate = useNavigate(); // <-- Initialize hook
+    const navigate = useNavigate(); 
 
-    // Helper function to handle opening settings and closing the dropdown
     const handleOpenSettings = () => {
         onSettingsClick(); 
         close(); 
     };
 
-    // Logout Function
     const handleLogout = () => {
         localStorage.removeItem('activeSession');
         localStorage.removeItem('registeredUser');

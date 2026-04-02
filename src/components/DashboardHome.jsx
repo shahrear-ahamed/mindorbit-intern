@@ -46,7 +46,7 @@ const DashboardHome = ({ greeting, userName }) => {
         </div>
       </section>
 
-      {/* ── Two-Column Grid ── */}
+      {/*Two-Column Grid*/}
       <div className="dashboard-grid-layout">
 
         {/* LEFT COLUMN */}
@@ -124,25 +124,24 @@ const DashboardHome = ({ greeting, userName }) => {
         {/* RIGHT COLUMN */}
         <div className="side-col">
 
-          {/* AI Suggestions */}
+
           <section className="ai-suggestions-section">
             <h2 className="section-title">
               <HiSparkles className="sparkle-icon-title" /> AI Suggestions
             </h2>
 
-            {/* Card 1 — Featured (blue tint in light / dark card in dark) */}
+            {/*blue tint in light / dark card in dark */}
             <div className="suggestion-card featured">
               <h4>Summarize Project Aurora</h4>
               <p>You have 12 new updates from the design team this morning.</p>
-              {/* btn-generate = outlined in light, solid in dark */}
               <button className="btn-generate">Generate Summary</button>
             </div>
 
-            {/* Card 2 — Outline */}
+            {/* Card 2 */}
             <div className="suggestion-card outline">
               <h4>Fix 3 Overdue Tasks</h4>
               <p>Priority tasks in "Security Audit" are past their deadline.</p>
-              {/* btn-reschedule = solid dark in light, outlined in dark */}
+              {/* btn= solid dark in light, outlined in dark */}
               <button className="btn-reschedule">Reschedule Now</button>
             </div>
           </section>

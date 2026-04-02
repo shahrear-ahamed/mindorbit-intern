@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-/* ── Left List Pane ── */
+/*Left List Pane*/
 .inbox-list-pane {
   width: 340px;
   min-width: 340px;
@@ -74,7 +74,6 @@
   margin-bottom: 4px;
 }
 
-/* sender name in list row */
 .sender-name {
   font-size: 0.9rem;
   font-weight: 600;
@@ -109,7 +108,7 @@
   text-overflow: ellipsis;
 }
 
-/* ── Right Content Pane ── */
+/*Right Content Pane*/
 .inbox-content-pane {
   flex-grow: 1;
   display: flex;

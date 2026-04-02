@@ -16,7 +16,6 @@ const SettingsModal = ({ isOpen, onClose }) => {
                 <button className="modal-close-btn" onClick={onClose}><FiX /></button>
                 
                 <div className="settings-layout">
-                    {/* Settings Sidebar */}
                     <aside className="settings-sidebar">
                         <h3>Settings</h3>
                         <nav className="settings-nav">
@@ -35,7 +34,6 @@ const SettingsModal = ({ isOpen, onClose }) => {
                         </nav>
                     </aside>
 
-                    {/* Settings Content Area */}
                     <main className="settings-body">
                         {activeTab === 'Account' && (
                             <div className="settings-section fadeIn">

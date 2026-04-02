@@ -33,7 +33,6 @@ const RoadmapView = () => {
             </header>
 
             <div className="kanban-board">
-                {/* Column 1 */}
                 <div className="kanban-column">
                     <div className="column-header">
                         <h3>Backlog</h3>
@@ -46,7 +45,6 @@ const RoadmapView = () => {
                     </div>
                 </div>
 
-                {/* Column 2 */}
                 <div className="kanban-column">
                     <div className="column-header">
                         <h3>In Orbit (Progress)</h3>
@@ -58,7 +56,6 @@ const RoadmapView = () => {
                     </div>
                 </div>
 
-                {/* Column 3 */}
                 <div className="kanban-column">
                     <div className="column-header">
                         <h3>Review</h3>

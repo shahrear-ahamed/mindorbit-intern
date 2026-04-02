@@ -1,4 +1,4 @@
-/* 1. CSS VARIABLES — Light theme base (default)*/
+
 :root {
   /* Backgrounds */
   --bg-main:     #f8fafc;   
@@ -27,7 +27,7 @@
   --transition-speed:        0.3s;
 }
 
-/* ─── DARK THEME overrides ─── */
+/* DARK THEME */
 [data-theme='dark'] {
   --bg-main:    #0f172a;
   --bg-surface: #1e293b;
@@ -43,7 +43,7 @@
   --border-color: #334155;
 }
 
-/* 2. RESET & BASE*/
+/*RESET & BASE*/
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -53,14 +53,14 @@ body {
   transition: background 0.25s, color 0.25s;
 }
 
-/* 3. SHELL*/
+/*SHELL*/
 .dashboard-shell {
   display: flex;
   height: 100vh;
   overflow: hidden;
 }
 
-/* 4. SIDEBAR*/
+/* SIDEBAR*/
 .sidebar {
   width: var(--sidebar-width);
   background: var(--sidebar-bg);
@@ -120,7 +120,7 @@ body {
   white-space: nowrap;
 }
 
-/* PRO badge — light: blue bg; dark: slightly different but same look */
+/* PRO badge */
 .pro-badge {
   background: rgba(59, 130, 246, 0.12);
   color: var(--accent-blue);
@@ -258,7 +258,7 @@ body {
 
 .logout-btn:hover { background: #b91c1c; }
 
-/* 5. MAIN STAGE & HEADER*/
+/*MAIN STAGE & HEADER*/
 .main-stage {
   flex-grow: 1;
   display: flex;
@@ -390,13 +390,13 @@ body {
 
 .profile-wrapper { position: relative; }
 
-/* 6. CONTENT VIEWPORT*/
+/*CONTENT VIEWPORT*/
 .content-viewport {
   padding: 40px;
   flex: 1;
 }
 
-/* 7. PROFILE DROPDOWN*/
+/* PROFILE DROPDOWN*/
 .profile-card-dropdown {
   position: absolute;
   top: 50px;
@@ -414,7 +414,7 @@ body {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
 }
 
-/* 8. MODAL OVERLAY (shared by UpgradeModal + SettingsModal)*/
+/* MODAL OVERLAY (shared by UpgradeModal + SettingsModal)*/
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -446,7 +446,7 @@ body {
 
 .modal-close-btn:hover { color: var(--text-main); }
 
-/* 9. AGENTIC INPUT (floating bar at bottom)*/
+/*AGENTIC INPUT*/
 .agentic-input-wrapper {
   position: fixed;
   bottom: 2rem;
@@ -537,7 +537,7 @@ body {
   text-align: center;
 }
 
-/* 10. SHARED SETTINGS OUTLINE BUTTON (used in TodayView etc.)*/
+/* SHARED SETTINGS OUTLINE BUTTON*/
 .settings-outline-btn {
   background: transparent;
   color: var(--text-main);

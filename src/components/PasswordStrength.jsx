@@ -43,7 +43,6 @@ const PasswordStrength = ({ password = "" }) => {
                 ))}
             </div>
 
-            {/* The Text Label */}
             <span className="strength-text">{label}</span>
         </div>
     );

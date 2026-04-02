@@ -4,8 +4,6 @@ import LoginPage from './pages/LoginPage';
 import SignUpPage from './pages/SignUpPage';
 import DashboardPage from './pages/DashboardPage';
 
-// This component acts as a guard.
-// If activeSession exists and is not expired, it renders the page. Otherwise redirects to Login.
 const ProtectedRoute = ({ children }) => {
   let session;
   try {
@@ -27,7 +25,6 @@ const App = () => {
         <Route path="/" element={<LoginPage />} />
         <Route path="/signup" element={<SignUpPage />} />
 
-        {/* The Protected Dashboard Route */}
         <Route
           path="/dashboard"
           element={

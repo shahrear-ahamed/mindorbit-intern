@@ -1,6 +1,4 @@
-/* ==========================================================================
-   DASHBOARD HOME
-   ========================================================================== */
+/* DASHBOARD HOME */
 
 .dashboard-home {
   display: flex;
@@ -292,10 +290,6 @@
   white-space: nowrap;
 }
 
-/* ================================================================
-   AI SUGGESTIONS SECTION
-   Two distinct cards that style VERY differently per theme
-   ================================================================ */
 
 .sparkle-icon-title {
   color: var(--accent-blue);
@@ -305,10 +299,9 @@
 
 .ai-suggestions-section { margin-bottom: 32px; }
 
-/* ── Card 1: Featured "Summarize" ──────────────────────────────── */
+
 /*
- *  LIGHT: pale blue bg + blue title + blue body text + OUTLINED button
- *  DARK : normal dark card + white title + muted body + SOLID BLUE button
+ *  LIGHT: DARK 
  */
 
 .suggestion-card.featured {
@@ -316,7 +309,7 @@
   padding: 20px;
   margin-bottom: 14px;
 
-  /* LIGHT defaults */
+
   background: rgba(59, 130, 246, 0.07);
   border: 1px solid rgba(59, 130, 246, 0.22);
 }
@@ -326,7 +319,7 @@
   font-weight: 700;
   margin-bottom: 8px;
 
-  /* LIGHT: blue title */
+
   color: var(--accent-blue);
 }
 
@@ -335,12 +328,11 @@
   line-height: 1.5;
   margin-bottom: 16px;
 
-  /* LIGHT: blue-tinted description */
   color: var(--accent-blue);
   opacity: 0.8;
 }
 
-/* LIGHT: Generate Summary = outlined blue button */
+
 .btn-generate {
   width: 100%;
   padding: 11px;
@@ -359,22 +351,21 @@
   background: rgba(59, 130, 246, 0.06);
 }
 
-/* DARK overrides — Featured card */
 [data-theme='dark'] .suggestion-card.featured {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
 }
 
 [data-theme='dark'] .suggestion-card.featured h4 {
-  color: var(--text-main);   /* white */
+  color: var(--text-main);   
 }
 
 [data-theme='dark'] .suggestion-card.featured p {
-  color: var(--text-muted);  /* gray */
+  color: var(--text-muted);  
   opacity: 1;
 }
 
-/* DARK: Generate Summary = solid filled blue */
+/* DARK:solid filled blue */
 [data-theme='dark'] .btn-generate {
   background: var(--accent-blue);
   color: white;
