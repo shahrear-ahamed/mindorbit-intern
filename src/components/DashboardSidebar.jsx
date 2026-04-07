@@ -1,105 +1,163 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  FiGrid, FiMessageSquare, FiZap,
-  FiVideo, FiUsers, FiLayers, FiTarget,
-  FiCheckSquare, FiCpu, FiFolder, FiBarChart2,
-  FiSettings, FiHelpCircle, FiLogOut
+  FiBarChart2,
+  FiCheckSquare,
+  FiCpu,
+  FiFolder,
+  FiGrid,
+  FiHelpCircle,
+  FiLayers,
+  FiLogOut,
+  FiMessageSquare,
+  FiSettings,
+  FiTarget,
+  FiUsers,
+  FiVideo,
+  FiZap,
 } from 'react-icons/fi';
 import { IoRocketSharp } from 'react-icons/io5';
 import UpgradeCard from './UpgradeCard';
-import '../styles/DashboardPage.css';
 
-const NavItem = ({ icon: Icon, label, active, onClick, collapsed }) => (
-  <button 
-    className={`nav-item ${active ? 'active' : ''}`} 
-    onClick={onClick}
-    title={collapsed ? label : ''}
-  >
-    <Icon size={18} />
-    {!collapsed && <span>{label}</span>}
-  </button>
-);
+const NavItem = ({ icon: Icon, label, active, onClick, collapsed }) => {
+  const baseClasses = 'flex w-full items-center gap-3 rounded-[11px] px-3.5 py-2.5 text-left text-[14px] font-medium transition-colors';
+  const stateClasses = active
+    ? 'bg-dash-sidebar-active text-dash-accent'
+    : 'text-dash-muted-strong hover:bg-dash-sidebar-hover hover:text-dash-text';
 
-const DashboardSidebar = ({ isCollapsed, activeView, setActiveView, toggleSidebar }) => {
+  return (
+    <button
+      type="button"
+      className={`${baseClasses} ${stateClasses} ${collapsed ? 'justify-center px-0' : ''}`}
+      onClick={onClick}
+      title={collapsed ? label : undefined}
+    >
+      <Icon size={17} className="shrink-0" />
+      {!collapsed && <span className="truncate">{label}</span>}
+    </button>
+  );
+};
+
+const DashboardSidebar = ({ isCollapsed, activeView, setActiveView, toggleSidebar, onUpgradeClick }) => {
   const navigate = useNavigate();
 
   const mainNav = [
-    { id: 'Dashboard', icon: FiGrid },
-    { id: 'AI Chat', icon: FiMessageSquare },
-    { id: 'Idea Hub', icon: FiZap },
+    { id: 'Dashboard', label: 'Dashboard', icon: FiGrid },
+    { id: 'Chat', label: 'AI Chat', icon: FiMessageSquare },
+    { id: 'Idea Hub', label: 'Idea Hub', icon: FiZap },
   ];
 
   const spacesNav = [
-    { id: 'Team Chat', icon: FiMessageSquare },
-    { id: 'Meeting', icon: FiVideo },
-    { id: 'Teams', icon: FiUsers },
-    { id: 'Projects', icon: FiLayers },
-    { id: 'Milestones', icon: FiTarget },
-    { id: 'Tasks', icon: FiCheckSquare },
-    { id: 'AI / Tools', icon: FiCpu },
-    { id: 'Files', icon: FiFolder },
-    { id: 'Analytics', icon: FiBarChart2 },
-    { id: 'Settings', icon: FiSettings },
+    { id: 'Team Chat', label: 'Team Chat', icon: FiMessageSquare },
+    { id: 'Meeting', label: 'Meeting', icon: FiVideo },
+    { id: 'Teams', label: 'Teams', icon: FiUsers },
+    { id: 'Projects', label: 'Projects', icon: FiLayers },
+    { id: 'Milestones', label: 'Milestones', icon: FiTarget },
+    { id: 'Tasks', label: 'Tasks', icon: FiCheckSquare },
+    { id: 'AI / Tools', label: 'AI / Tools', icon: FiCpu },
+    { id: 'Files', label: 'Files', icon: FiFolder },
+    { id: 'Analytics', label: 'Analytics', icon: FiBarChart2 },
+    { id: 'Settings', label: 'Settings', icon: FiSettings },
   ];
 
   const handleLogout = () => {
-      localStorage.removeItem('isAuthenticated');
-      navigate('/log-in');
+    localStorage.removeItem('isAuthenticated');
+    navigate('/log-in');
   };
 
   return (
-    <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''}`}>
-      <div className="sidebar-header">
-        <div className="logo-box">
-          <IoRocketSharp className="rocket-logo" size={24} />
+    <aside
+      className={`flex h-screen shrink-0 flex-col border-r border-dash-border bg-dash-surface transition-[width] duration-300 ease-out ${
+        isCollapsed ? 'w-16' : 'w-[196px]'
+      }`}
+    >
+      <div className={`flex h-[49px] items-center gap-1.5 border-b border-dash-border ${isCollapsed ? 'px-3' : 'px-3'}`}>
+        <div className="flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-dash-accent text-white">
+          <IoRocketSharp size={13} />
         </div>
-        {!isCollapsed && <span className="brand-name">MindOrbit <span className="pro-badge">PRO</span></span>}
-        <button className="sidebar-toggle-btn" onClick={toggleSidebar}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+
+        {!isCollapsed && (
+          <div className="flex min-w-0 flex-1 items-center gap-1">
+            <span className="truncate text-[17px] font-semibold tracking-[-0.03em] text-dash-text">MindOrbit</span>
+            <span className="shrink-0 rounded-[5px] bg-dash-accent-soft px-1 py-0.5 text-[7px] font-bold uppercase tracking-[0.12em] text-dash-accent">
+              Pro
+            </span>
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="ml-auto flex size-6 shrink-0 items-center justify-center rounded-md text-dash-muted-strong transition hover:bg-dash-sidebar-hover hover:text-dash-text"
+          onClick={toggleSidebar}
+          aria-label="Toggle sidebar"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
 
-      <nav className="sidebar-nav">
-        <div className="nav-section">
-          {!isCollapsed && <label className="section-label">MAIN</label>}
-          {mainNav.map(item => (
-            <NavItem 
-              key={item.id}
-              icon={item.icon}
-              label={item.id}
-              active={activeView === item.id}
-              onClick={() => setActiveView(item.id)}
-              collapsed={isCollapsed}
-            />
-          ))}
-        </div>
+      <nav className="flex-1 overflow-y-auto px-3 py-4">
+        <div className="space-y-6">
+          <div className="space-y-1.5">
+            {!isCollapsed && (
+              <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dash-muted">Main</p>
+            )}
+            {mainNav.map((item) => (
+              <NavItem
+                key={item.id}
+                icon={item.icon}
+                label={item.label}
+                active={activeView === item.id}
+                onClick={() => setActiveView(item.id)}
+                collapsed={isCollapsed}
+              />
+            ))}
+          </div>
 
-        <div className="nav-section">
-          {!isCollapsed && <label className="section-label">SPACE</label>}
-          {spacesNav.map(item => (
-            <NavItem 
-              key={item.id}
-              icon={item.icon}
-              label={item.id}
-              active={activeView === item.id}
-              onClick={() => setActiveView(item.id)}
-              collapsed={isCollapsed}
-            />
-          ))}
+          <div className="space-y-1.5">
+            {!isCollapsed && (
+              <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dash-muted">Space</p>
+            )}
+            {spacesNav.map((item) => (
+              <NavItem
+                key={item.id}
+                icon={item.icon}
+                label={item.label}
+                active={activeView === item.id}
+                onClick={() => setActiveView(item.id)}
+                collapsed={isCollapsed}
+              />
+            ))}
+          </div>
         </div>
       </nav>
 
-      <div className="sidebar-footer">
-        {!isCollapsed && <UpgradeCard />}
-        
-        <button className="nav-item support-btn" style={{marginTop: '8px'}}>
-          <FiHelpCircle size={18} />
+      <div className="border-t border-dash-border px-3 py-2.5">
+        {!isCollapsed && <UpgradeCard onClick={onUpgradeClick} />}
+
+        <button
+          type="button"
+          className={`mt-2 flex w-full items-center gap-3 rounded-[11px] px-3.5 py-2.5 text-left text-[14px] font-medium text-dash-muted-strong transition hover:bg-dash-sidebar-hover hover:text-dash-text ${
+            isCollapsed ? 'justify-center px-0' : ''
+          }`}
+          title={isCollapsed ? 'Support' : undefined}
+        >
+          <FiHelpCircle size={17} className="shrink-0" />
           {!isCollapsed && <span>Support</span>}
         </button>
 
-        <button className="logout-btn" onClick={handleLogout}>
-          <FiLogOut size={18} />
+        <button
+          type="button"
+          className={`mt-1.5 flex w-full items-center gap-3 rounded-[11px] bg-dash-danger px-3.5 py-2.5 text-left text-[14px] font-semibold text-white transition hover:bg-[#db2222] ${
+            isCollapsed ? 'justify-center px-0' : ''
+          }`}
+          onClick={handleLogout}
+          title={isCollapsed ? 'Logout' : undefined}
+        >
+          <FiLogOut size={17} className="shrink-0" />
           {!isCollapsed && <span>Logout</span>}
         </button>
       </div>

@@ -13,11 +13,113 @@
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
+@theme inline {
+  --color-dash-bg: var(--dash-bg);
+  --color-dash-surface: var(--dash-surface);
+  --color-dash-surface-soft: var(--dash-surface-soft);
+  --color-dash-accent-soft: var(--dash-accent-soft);
+  --color-dash-border: var(--dash-border);
+  --color-dash-border-strong: var(--dash-border-strong);
+  --color-dash-text: var(--dash-text);
+  --color-dash-muted: var(--dash-muted);
+  --color-dash-muted-strong: var(--dash-muted-strong);
+  --color-dash-accent: var(--dash-accent);
+  --color-dash-accent-hover: var(--dash-accent-hover);
+  --color-dash-sidebar-active: var(--dash-sidebar-active);
+  --color-dash-sidebar-hover: var(--dash-sidebar-hover);
+  --color-dash-success: var(--dash-success);
+  --color-dash-warning: var(--dash-warning);
+  --color-dash-warning-soft: var(--dash-warning-soft);
+  --color-dash-danger: var(--dash-danger);
+  --color-dash-kbd: var(--dash-kbd);
+  --color-dash-blue-soft: var(--dash-blue-soft);
+  --color-dash-purple: var(--dash-purple);
+  --color-dash-purple-soft: var(--dash-purple-soft);
+  --color-dash-activity-green: var(--dash-activity-green);
+  --color-dash-generate: var(--dash-generate);
+  --color-dash-generate-hover: var(--dash-generate-hover);
+  --color-dash-generate-text: var(--dash-generate-text);
+  --color-dash-generate-border: var(--dash-generate-border);
+  --color-dash-reschedule: var(--dash-reschedule);
+  --color-dash-reschedule-hover: var(--dash-reschedule-hover);
+  --color-dash-reschedule-text: var(--dash-reschedule-text);
+  --color-dash-reschedule-border: var(--dash-reschedule-border);
+}
+
 @layer base {
   body {
-    @apply bg-bg-base text-text-main min-h-screen font-sans antialiased;
+    @apply min-h-screen bg-bg-base font-sans text-text-main antialiased;
+
+    --dash-bg: #f6f8fc;
+    --dash-surface: #ffffff;
+    --dash-surface-soft: #f8fbff;
+    --dash-accent-soft: #eef4ff;
+    --dash-border: #e9eef5;
+    --dash-border-strong: #dde5f0;
+    --dash-text: #20283a;
+    --dash-muted: #9ba7bb;
+    --dash-muted-strong: #6f7c92;
+    --dash-accent: #2f6df6;
+    --dash-accent-hover: #245ee0;
+    --dash-sidebar-active: #edf3ff;
+    --dash-sidebar-hover: #f6f8fc;
+    --dash-success: #22c55e;
+    --dash-warning: #fb923c;
+    --dash-warning-soft: #fff0df;
+    --dash-danger: #ef2b2b;
+    --dash-kbd: #f5f8fc;
+    --dash-blue-soft: #e8f0ff;
+    --dash-purple: #9d5cf7;
+    --dash-purple-soft: #f3ebff;
+    --dash-activity-green: #18493f;
+    --dash-generate: #ffffff;
+    --dash-generate-hover: #f8fbff;
+    --dash-generate-text: #2f6df6;
+    --dash-generate-border: #2f6df6;
+    --dash-reschedule: #111827;
+    --dash-reschedule-hover: #0b1220;
+    --dash-reschedule-text: #ffffff;
+    --dash-reschedule-border: #111827;
+    --dash-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.02), 0 12px 24px rgba(15, 23, 42, 0.035);
+    --dash-floating-shadow: 0 18px 38px rgba(15, 23, 42, 0.1);
   }
+
+  body[data-theme='dark'] {
+    --dash-bg: #0d131d;
+    --dash-surface: #141b28;
+    --dash-surface-soft: #182133;
+    --dash-accent-soft: #122240;
+    --dash-border: #1f2839;
+    --dash-border-strong: #2a3550;
+    --dash-text: #f8fafc;
+    --dash-muted: #6f7d95;
+    --dash-muted-strong: #94a3b8;
+    --dash-accent: #2f6df6;
+    --dash-accent-hover: #4a81ff;
+    --dash-sidebar-active: #182235;
+    --dash-sidebar-hover: #161f30;
+    --dash-success: #22c55e;
+    --dash-warning: #fb923c;
+    --dash-warning-soft: rgba(251, 146, 60, 0.18);
+    --dash-danger: #ef4444;
+    --dash-kbd: #1a2436;
+    --dash-blue-soft: #132544;
+    --dash-purple: #ad6cff;
+    --dash-purple-soft: #2d2246;
+    --dash-activity-green: #1f5a4f;
+    --dash-generate: #2f6df6;
+    --dash-generate-hover: #4a81ff;
+    --dash-generate-text: #ffffff;
+    --dash-generate-border: #2f6df6;
+    --dash-reschedule: #ffffff;
+    --dash-reschedule-hover: #f3f4f6;
+    --dash-reschedule-text: #111827;
+    --dash-reschedule-border: #ffffff;
+    --dash-card-shadow: 0 0 #0000;
+    --dash-floating-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
+  }
+
   #root {
-    @apply w-full min-h-screen flex flex-col;
+    @apply flex min-h-screen w-full flex-col;
   }
 }

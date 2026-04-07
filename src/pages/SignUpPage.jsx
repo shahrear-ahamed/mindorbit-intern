@@ -179,7 +179,7 @@ const SignUpPage = () => {
           </form>
 
           <p className="text-center text-[14px] text-text-muted font-medium tracking-tight mt-8">
-            Already have an account? <Link to="/sign-in" className="text-primary font-bold transition-opacity hover:opacity-80 ml-1">Sign In</Link>
+            Already have an account? <Link to="/log-in" className="text-primary font-bold transition-opacity hover:opacity-80 ml-1">Sign In</Link>
           </p>
         </div>
       </div>
