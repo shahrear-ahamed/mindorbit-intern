@@ -1,49 +1,35 @@
 import React from 'react';
-import './PasswordStrength.css';
 
 const PasswordStrength = ({ password = "" }) => {
-
-    // Logic to determine strength based on password complexity
     const getStrength = (p) => {
         if (!p) return { score: 0, label: "" };
-
         let score = 0;
-
-        // 1. Length check
         if (p.length > 5) score++;
         if (p.length > 8) score++;
-
-        // 2. Complexity checks (contains numbers/symbols)
         if (/[0-9]/.test(p) && /[!@#$%^&*]/.test(p)) score++;
-
-        // 3. Mixed case check
         if (/[a-z]/.test(p) && /[A-Z]/.test(p)) score++;
 
-        // Map score to label and state class
-        if (score <= 1) return { score: 1, label: "weak", class: "weak" };
-        if (score <= 2) return { score: 2, label: "medium", class: "medium" };
-        if (score <= 3) return { score: 3, label: "good", class: "strong" };
-        return { score: 4, label: "strong", class: "strong" };
+        if (score <= 1) return { score: 1, label: "weak", color: "text-red-500", bg: "bg-red-500" };
+        if (score <= 2) return { score: 2, label: "medium", color: "text-amber-500", bg: "bg-amber-500" };
+        if (score <= 3) return { score: 3, label: "good", color: "text-emerald-500", bg: "bg-emerald-500" };
+        return { score: 4, label: "strong", color: "text-emerald-500", bg: "bg-emerald-500" };
     };
 
-    const { score, label, class: stateClass } = getStrength(password);
+    const { score, label, color, bg } = getStrength(password);
 
-    // If no password typed, don't show the meter
-    if (!label) return <div style={{ height: '14px', margin: '-10px 0 10px 0' }}></div>;
+    if (!label) return <div className="h-3.5 -my-2.5"></div>;
 
     return (
-        <div className={`strength-meter-container ${stateClass}`}>
-            {/* The 4 Bars */}
-            <div className="strength-bars">
+        <div className="flex flex-row items-center gap-3 w-full -mt-2.5 -mb-1.5">
+            <div className="flex gap-1 flex-1">
                 {[1, 2, 3, 4].map((bar) => (
                     <div
                         key={bar}
-                        className={`strength-bar ${bar <= score ? 'filled' : ''}`}
+                        className={`h-1.5 flex-1 rounded transition-colors duration-200 ${bar <= score ? bg : 'bg-gray-200'}`}
                     ></div>
                 ))}
             </div>
-
-            <span className="strength-text">{label}</span>
+            <span className={`text-xs font-bold capitalize min-w-[50px] text-right ${color}`}>{label}</span>
         </div>
     );
 };
