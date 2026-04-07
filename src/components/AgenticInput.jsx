@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { FiCommand, FiSend } from 'react-icons/fi';
 import { HiSparkles } from 'react-icons/hi';
 
-const AgenticInput = ({ onQuerySubmit }) => {
+const AgenticInput = ({ onQuerySubmit, variant = 'overview' }) => {
   const [query, setQuery] = useState('');
   const hasQuery = query.trim().length > 0;
+  const isChatVariant = variant === 'chat';
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -14,12 +15,21 @@ const AgenticInput = ({ onQuerySubmit }) => {
     }
   };
 
+  const wrapperClasses = isChatVariant
+    ? 'pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2 border-t border-dash-border bg-dash-bg/96 px-6 py-4 backdrop-blur-sm'
+    : 'pointer-events-none absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 px-6';
+
+  const formClasses = isChatVariant
+    ? 'pointer-events-auto flex w-full max-w-[860px] items-center gap-3 rounded-[18px] border border-dash-border bg-dash-surface px-4 py-3 shadow-[var(--dash-floating-shadow)]'
+    : 'pointer-events-auto flex w-full max-w-[558px] items-center gap-3 rounded-[18px] border border-dash-border bg-dash-surface px-4 py-3 shadow-[var(--dash-floating-shadow)]';
+
+  const helperClasses = isChatVariant
+    ? 'max-w-[860px] text-center text-[10px] text-dash-muted'
+    : 'max-w-[558px] text-center text-[10px] text-dash-muted';
+
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-8 z-20 flex flex-col items-center gap-2 px-6">
-      <form
-        className="pointer-events-auto flex w-full max-w-[558px] items-center gap-3 rounded-[18px] border border-dash-border bg-dash-surface px-4 py-3 shadow-[var(--dash-floating-shadow)]"
-        onSubmit={handleSubmit}
-      >
+    <div className={wrapperClasses}>
+      <form className={formClasses} onSubmit={handleSubmit}>
         <div className="flex shrink-0 items-center text-dash-accent">
           <HiSparkles className="text-[18px]" />
         </div>
@@ -51,7 +61,7 @@ const AgenticInput = ({ onQuerySubmit }) => {
         </div>
       </form>
 
-      <p className="max-w-[558px] text-center text-[10px] text-dash-muted">AI can make mistakes. Before doing anything, review the answer.</p>
+      <p className={helperClasses}>AI can make mistakes. Before doing anything, review the answer.</p>
     </div>
   );
 };

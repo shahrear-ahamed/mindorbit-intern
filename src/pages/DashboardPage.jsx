@@ -80,7 +80,7 @@ const DashboardPage = () => {
         />
 
         <section
-          className={`min-h-0 flex-1 px-6 pt-6 ${isDashboardView ? 'overflow-y-auto pb-36' : 'overflow-hidden pb-6'}`}
+          className={`min-h-0 flex-1 px-6 pt-6 ${isDashboardView ? 'overflow-y-auto pb-36' : isChatView ? 'overflow-hidden pb-28' : 'overflow-hidden pb-6'}`}
         >
           {isDashboardView ? (
             <DashboardHome greeting={greeting} userName={userName} />
@@ -96,7 +96,8 @@ const DashboardPage = () => {
           )}
         </section>
 
-        {isDashboardView && <AgenticInput onQuerySubmit={handleQuerySubmit} />}
+        {isDashboardView && <AgenticInput onQuerySubmit={handleQuerySubmit} variant="overview" />}
+        {isChatView && <AgenticInput onQuerySubmit={handleQuerySubmit} variant="chat" />}
       </main>
 
       <UpgradeModal isOpen={isUpgradeOpen} onClose={() => setIsUpgradeOpen(false)} />
